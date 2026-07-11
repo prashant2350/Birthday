@@ -1,0 +1,223 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 4rem 2rem 8rem 2rem; /* Added extra top and bottom padding for more scroll space */
+  position: relative;
+  z-index: 10;
+}
+
+.card {
+  width: 100%;
+  max-width: 650px;
+  padding: 4rem;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.photoContainer {
+  position: absolute;
+  width: 180px;
+  height: 220px;
+  padding: 12px 12px 36px 12px; /* Polaroid style padding */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  z-index: 1; /* Behind the main card */
+  pointer-events: none;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.interactivePhoto {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: box-shadow 0.3s ease;
+}
+
+.interactivePhoto:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.header {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.greeting {
+  color: var(--color-accent-gold);
+  font-size: 1.6rem;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.name {
+  font-size: 4rem;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+.ageBadge {
+  position: absolute;
+  top: -30px;
+  right: -20px;
+  width: 56px;
+  height: 56px;
+  background: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.5);
+  transform: rotate(15deg);
+}
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background: var(--color-accent-gold);
+  margin: 0 auto 2rem;
+  opacity: 0.4;
+}
+
+.messageContainer {
+  margin-bottom: 2rem;
+}
+
+.message {
+  font-family: var(--font-sans);
+  color: var(--color-text-secondary);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.message:last-child {
+  margin-bottom: 0;
+}
+
+.footer {
+  margin-top: 3rem;
+}
+
+.signOff {
+  font-family: var(--font-sans);
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.sender {
+  font-family: var(--font-serif);
+  color: var(--color-accent-gold);
+  font-size: 2.2rem;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.clickHint {
+  font-family: var(--font-sans);
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.continueButton {
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  background: var(--color-accent-gold);
+  color: var(--color-bg-primary);
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: box-shadow 0.3s ease;
+}
+
+.continueButton:hover {
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+}
+
+.photoGallery {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through the gallery wrapper */
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding-top: 2rem;
+  }
+
+  .card {
+    padding: 2.5rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .name {
+    font-size: 3rem;
+  }
+  
+  .ageBadge {
+    top: -40px;
+    right: 0px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+  
+  .photoGallery {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    pointer-events: auto;
+  }
+
+  .photoContainer {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 240px;
+    height: 280px;
+    padding: 12px 12px 36px 12px;
+    margin: 0 auto;
+    z-index: 10;
+  }
+}
+

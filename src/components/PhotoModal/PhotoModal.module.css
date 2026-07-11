@@ -1,0 +1,139 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(6, 9, 19, 0.85); /* Deep midnight overlay */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.modalContent {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.closeButton {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-accent-gold);
+  border-radius: 50%;
+  color: var(--color-accent-gold);
+  cursor: pointer;
+  padding: 0.4rem;
+  transition: transform 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 101;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.closeButton:hover {
+  transform: scale(1.1) rotate(90deg);
+  color: var(--color-accent-champagne);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+}
+
+.imageWrapper {
+  position: relative;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border: 1px solid var(--color-glass-border);
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+  display: inline-block;
+  max-width: 100%;
+}
+
+.photo {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Decorations - Elegant golden flower/starburst with confetti dots */
+.decoration {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23D4AF37' d='M50 0 C60 20, 80 40, 100 50 C80 60, 60 80, 50 100 C40 80, 20 60, 0 50 C20 40, 40 20, 50 0 Z'/%3E%3Ccircle cx='15' cy='15' r='6' fill='%23F7E7CE'/%3E%3Ccircle cx='85' cy='85' r='5' fill='%23D4AF37'/%3E%3Ccircle cx='85' cy='15' r='4' fill='%23F7E7CE'/%3E%3Ccircle cx='15' cy='85' r='4' fill='%23D4AF37'/%3E%3Cpath fill='%23D4AF37' d='M20 50 Q35 65 50 50 T80 50' fill-opacity='0' stroke='%23D4AF37' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+.topLeft {
+  top: -25px;
+  left: -25px;
+  transform: rotate(0deg);
+}
+
+.topRight {
+  top: -25px;
+  right: -25px;
+  transform: rotate(90deg);
+}
+
+.bottomLeft {
+  bottom: -25px;
+  left: -25px;
+  transform: rotate(-90deg);
+}
+
+.bottomRight {
+  bottom: -25px;
+  right: -25px;
+  transform: rotate(180deg);
+}
+
+.messageBox {
+  margin-top: 2.5rem;
+  padding: 1.5rem 3rem;
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 40px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  max-width: 90%;
+}
+
+.messageText {
+  font-family: var(--font-serif);
+  color: var(--color-accent-gold);
+  font-size: 1.8rem;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+@media (max-width: 768px) {
+  .overlay { padding: 1.5rem; }
+  .messageText { font-size: 1.4rem; }
+  .messageBox { padding: 1rem 2rem; margin-top: 2rem; }
+  .decoration { width: 60px; height: 60px; }
+  .topLeft { top: -15px; left: -15px; }
+  .topRight { top: -15px; right: -15px; }
+  .bottomLeft { bottom: -15px; left: -15px; }
+  .bottomRight { bottom: -15px; right: -15px; }
+}

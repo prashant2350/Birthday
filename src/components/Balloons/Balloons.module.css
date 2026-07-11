@@ -1,0 +1,56 @@
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 15; /* Above the card but behind some floating elements if needed */
+  overflow: hidden;
+}
+
+.balloonWrapper {
+  position: absolute;
+  top: 0;
+}
+
+.balloon {
+  width: 60px;
+  height: 80px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  position: relative;
+  box-shadow: inset -5px -5px 15px rgba(0, 0, 0, 0.4), 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.balloon::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 12px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6); /* Glassy highlight */
+  transform: rotate(-30deg);
+}
+
+.knot {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 8px solid; /* Color matched via JS */
+}
+
+.string {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  width: 1px;
+  height: 180px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+}

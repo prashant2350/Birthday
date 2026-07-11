@@ -1,0 +1,199 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.doraemon {
+  position: relative;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.head {
+  width: 180px;
+  height: 180px;
+  background-color: #0096d6; /* Doraemon Blue */
+  border-radius: 50%;
+  border: 2px solid #333;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+.face {
+  width: 145px;
+  height: 130px;
+  background-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 5px;
+  border: 2px solid #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyes {
+  display: flex;
+  gap: 0px;
+  margin-top: -15px;
+}
+
+.eye {
+  width: 36px;
+  height: 44px;
+  background-color: #fff;
+  border-radius: 50%;
+  border: 2px solid #333;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pupil {
+  width: 10px;
+  height: 14px;
+  background-color: #333;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 8px;
+  right: 6px;
+}
+
+.eye:first-child .pupil {
+  right: auto;
+  left: 6px; /* cross-eyed look */
+}
+
+.nose {
+  width: 30px;
+  height: 30px;
+  background-color: #e50012; /* Doraemon Red */
+  border-radius: 50%;
+  border: 2px solid #333;
+  margin-top: -5px;
+  position: relative;
+  z-index: 3;
+}
+
+.noseHighlight {
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 6px;
+}
+
+.philtrum {
+  width: 2px;
+  height: 25px;
+  background-color: #333;
+}
+
+.mouth {
+  width: 40px;
+  height: 10px;
+  border: 2px solid #333;
+  border-top: none;
+  border-radius: 0 0 50% 50%;
+  background-color: #b52c2c;
+  overflow: hidden;
+}
+
+.whiskersLeft, .whiskersRight {
+  position: absolute;
+  top: 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.whiskersLeft { left: 5px; }
+.whiskersRight { right: 5px; }
+
+.whisker {
+  width: 35px;
+  height: 2px;
+  background-color: #333;
+}
+
+.collar {
+  width: 130px;
+  height: 18px;
+  background-color: #e50012;
+  border-radius: 10px;
+  border: 2px solid #333;
+  margin-top: -12px;
+  z-index: 3;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.bell {
+  width: 36px;
+  height: 36px;
+  background-color: #fce100;
+  border-radius: 50%;
+  border: 2px solid #333;
+  margin-top: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bellLine1 {
+  width: 100%;
+  height: 4px;
+  border-top: 2px solid #333;
+  border-bottom: 2px solid #333;
+  margin-top: 8px;
+}
+
+.bellHole {
+  width: 6px;
+  height: 5px;
+  background-color: #333;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+
+.bellLine2 {
+  width: 2px;
+  height: 10px;
+  background-color: #333;
+}
+
+.replayButton {
+  margin-top: 2.5rem;
+  padding: 0.8rem 1.5rem;
+  background: transparent;
+  color: var(--color-accent-gold);
+  border: 1px solid var(--color-accent-gold);
+  border-radius: 30px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s ease;
+}
+
+.replayButton:hover {
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
